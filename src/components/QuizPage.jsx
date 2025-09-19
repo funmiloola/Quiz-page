@@ -129,7 +129,7 @@ export default function QuizPage() {
               key={index}
               onClick={() => handleQuestionDisplay(index)}
               className={`px-2 rounded-full bg-[#ffffff] text-gray-800 cursor-pointer ${
-                clickedButton === index || answeredQuestion[index] ? "bg-red-300" : "bg-[#ffffff]"
+                clickedButton === index || answeredQuestion[index] !== undefined ? "bg-red-300" : "bg-[#ffffff]"
               }`}
             >
               {quiz}
