@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import Question from "./Question";
+import nextButton from '../assets/icons/mi--next.svg'
 import CongratulationPage from "./Congratulations";
 const APIURL =
   "https://restcountries.com/v3.1/all?fields=name,flags,languages,currency";
@@ -28,11 +29,13 @@ export default function QuizPage() {
       question: "What is the currency spent in Jamaica?",
       options: ["dollars", "pounds", "euros", "jamaican-dollars"],
       correctIndex: 3,
+      nextBtn:nextButton
     },
     {
       question: "What is the common language spoken in Jamaica?",
       options: ["French", jamaicaLanguage.join(""), "Igbo", "Spanish"],
       correctIndex: 1,
+      nextBtn:nextButton
     },
     {
       question: "What is the common name of nigeria?",
@@ -42,7 +45,8 @@ export default function QuizPage() {
         "United Republic of Nigeria",
         "Kingdom of Nigeria",
       ],
-      correctIndex: 2,
+        correctIndex: 2,
+      nextBtn:nextButton
     },
     {
       question: "What is the official name of Jamaica?",
@@ -52,12 +56,14 @@ export default function QuizPage() {
         "CommonWealth of Jamaica",
         "Republic of Jamaica",
       ],
-      correctIndex: 0,
+        correctIndex: 0,
+      nextBtn:nextButton
     },
     {
       question: "What is the common language spoken in Zimbabwe",
       options: ["French", "English", zimbabweLanguage, "Spanish"],
-      correctIndex: 2,
+        correctIndex: 2,
+      nextBtn:nextButton
     },
     {
       question: "What is the official name of pakistan",
@@ -67,12 +73,14 @@ export default function QuizPage() {
         pakinstanName,
         "Pakinstan republic",
       ],
-      correctIndex: 2,
+        correctIndex: 2,
+      nextBtn:nextButton
     },
     {
       question: "What is the official language of Armenia",
       options: ["French", armeniaLangauge, "English", "Spanish"],
-      correctIndex: 1,
+        correctIndex: 1,
+      nextBtn:nextButton
     },
     {
       question: "What is the official name of Armenia",
@@ -82,7 +90,8 @@ export default function QuizPage() {
         "Armenian",
         armeniaName,
       ],
-      correctIndex: 3,
+        correctIndex: 3,
+      nextBtn:nextButton
     },
   ];
 
@@ -101,14 +110,14 @@ export default function QuizPage() {
   function handleQuestionDisplay(index) {
     setCurrentQuestion(index);
       setClickedButton(index);
-  }
-  function handleAnswer(questionIndex, selectedIndex) {
-    if (answeredQuestion[questionIndex] !== undefined) return;
+    }
+  function handleAnswer(questionAnsweredIndex, selectedOptionIndex) {
+    if (answeredQuestion[questionAnsweredIndex] !== undefined) return;
     setAnsweredQuestion((prev) => ({
       ...prev,
-      [questionIndex]: selectedIndex,
+      [questionAnsweredIndex]: selectedOptionIndex,
     }));
-    if (selectedIndex === questionsData[questionIndex].correctIndex) {
+    if (selectedOptionIndex === questionsData[questionAnsweredIndex].correctIndex) {
       setScore((prev) => prev + 1);
     }
     }
@@ -139,14 +148,17 @@ export default function QuizPage() {
         <div>
           {currentQuestion !== null && (
             <Question
-              key={currentQuestion}
-              question={questionsData[currentQuestion].question}
-              options={questionsData[currentQuestion].options}
-                correctIndex={questionsData[currentQuestion].correctIndex}
-                onAnswer={(selectedIndex) =>
-                handleAnswer(currentQuestion, selectedIndex)
-              }
-              answeredIndex={answeredQuestion[currentQuestion]}
+                          key={currentQuestion}
+                          question={questionsData[currentQuestion].question}
+                          options={questionsData[currentQuestion].options}
+                          correctIndex={questionsData[currentQuestion].correctIndex}
+                          icon={questionsData[currentQuestion].nextBtn}
+                          onAnswer={(selectedOptionIndex) =>
+                              handleAnswer(currentQuestion, selectedOptionIndex)
+                          }
+                          answeredIndex={answeredQuestion[currentQuestion]}
+                          onClick={() => handleQuestionDisplay(currentQuestion +1)}
+                          disabled={currentQuestion === 7}
             />
           )}
         </div>

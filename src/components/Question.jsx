@@ -1,7 +1,7 @@
 import { useState } from "react";
 import closeIcon from "../assets/icons/icons8-cancel-30.png"; 
 import markedIcon from "../assets/icons/icons8-tick-box.svg"; 
-export default function Question({ question, options,correctIndex,onAnswer,answeredIndex }) {
+export default function Question({ question, options,correctIndex,icon,onAnswer,answeredIndex,onClick,disabled }) {
     return (
         <section className="">
             <div className="">
@@ -23,9 +23,10 @@ export default function Question({ question, options,correctIndex,onAnswer,answe
               {answeredIndex === index && index !== correctIndex && 
                 <img src={closeIcon} alt="icon" className="w-4 h-4" />
               }
-            </button>
+            </button>            
           </li>
         ))}
+            <li onClick={onClick}><button className="p-2 flex items-center cursor-pointer  text-gray-100 bg-gray-800 rounded-md disabled:bg-gray-500 disabled:text-gray-800" disabled={disabled}>Next<img src={icon} alt="" /></button></li>
                 </ul>
                 
     </div>
