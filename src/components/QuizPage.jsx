@@ -23,7 +23,8 @@ export default function QuizPage() {
   const [currentQuestion, setCurrentQuestion] = useState(0);
     const [clickedButton, setClickedButton] = useState(0);
   const [answeredQuestion, setAnsweredQuestion] = useState({});
-  const [score, setScore] = useState(0);
+    const [score, setScore] = useState(0);
+    const [answersDisplay,setAnswersDisplay] = useState([])
   const questionsData = [
     {
       question: "What is the currency spent in Jamaica?",
@@ -112,7 +113,6 @@ export default function QuizPage() {
       setClickedButton(index);
     }
   function handleAnswer(questionAnsweredIndex, selectedOptionIndex) {
-    if (answeredQuestion[questionAnsweredIndex] !== undefined) return;
     setAnsweredQuestion((prev) => ({
       ...prev,
       [questionAnsweredIndex]: selectedOptionIndex,
@@ -126,7 +126,29 @@ export default function QuizPage() {
         setCurrentQuestion(0)
         setScore(0)
         setClickedButton(0)
+        setAnswersDisplay([])
     }
+   function displayAnswer() {
+  if (!allAnswered) return;
+
+  const wrong = [];
+  Object.entries(answeredQuestion).forEach(([qanswered, selectedIndex]) => {
+    const questionIndex = Number(qanswered);
+    const questions = questionsData[questionIndex];
+    if (!questions) return;
+
+    const correctIndex = questions.correctIndex;
+    if (selectedIndex !== correctIndex) {
+      wrong.push([
+        questionIndex,                  
+        questions.question,             
+        questions.options[correctIndex] 
+      ]);
+    }
+  });
+
+  setAnswersDisplay(wrong);
+}
   const allAnswered =
     Object.keys(answeredQuestion).length === questionsData.length;
   return (
@@ -157,14 +179,15 @@ export default function QuizPage() {
                               handleAnswer(currentQuestion, selectedOptionIndex)
                           }
                           answeredIndex={answeredQuestion[currentQuestion]}
-                          onClick={() => handleQuestionDisplay(currentQuestion +1)}
-                          disabled={currentQuestion === 7}
+                          onClick={() => handleQuestionDisplay(currentQuestion + 1)}
+                          disabled={currentQuestion === questionsData.length - 1}
             />
           )}
         </div>
       </div>
       <div >
-        <CongratulationPage score={score} allAnswered={allAnswered} handleReset={handleReset} />
+              <CongratulationPage score={score} allAnswered={allAnswered} handleReset={handleReset}   displayAnswer={displayAnswer}
+ answerDisplay={answersDisplay} />
       </div>
     </section>
   );

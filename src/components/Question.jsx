@@ -11,22 +11,17 @@ export default function Question({ question, options,correctIndex,icon,onAnswer,
           <li key={index} className="  ">
             <button
               onClick={() => onAnswer(index)}
-              disabled={answeredIndex !== undefined}
               className={`py-2 px-2 flex items-center gap-2 justify-center cursor-pointer  text-gray-100 bg-gray-800 rounded-md ${
-                  answeredIndex===index && index !== correctIndex
+                  answeredIndex === index 
                   ? "bg-red-300 "
-                  : "bg-gray-300"
+                  : null
               }`}
             >
               {option}
-              {answeredIndex !== undefined && index === correctIndex && <img src={markedIcon} alt="" />}
-              {answeredIndex === index && index !== correctIndex && 
-                <img src={closeIcon} alt="icon" className="w-4 h-4" />
-              }
             </button>            
           </li>
         ))}
-            <li onClick={onClick}><button className="p-2 flex items-center cursor-pointer  text-gray-100 bg-gray-800 rounded-md disabled:bg-gray-500 disabled:text-gray-800" disabled={disabled}>Next<img src={icon} alt="" /></button></li>
+            <li onClick={onClick}><button className="p-2 flex items-center cursor-pointer  text-gray-100 bg-red-400 rounded-md disabled:bg-gray-500 disabled:text-gray-800" disabled={disabled}>Next<img src={icon} alt="" /></button></li>
                 </ul>
                 
     </div>
