@@ -5,7 +5,7 @@ export default function AnswerSection({answeredDisplay}) {
                 <ul className="text-white text-xs md:text-base">{answeredDisplay.map(([questionIndex, question, correct], i) => (
                     <li key={i}>
                        <p>Q{questionIndex + 1}: {question}</p>
-    <p>Correct: {correct}</p>
+    <p>Correct Answer: <span className="text-transform: uppercase">{correct}</span></p>
                     </li>
                 ))}</ul>
             ) }   
